@@ -3,10 +3,10 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
-    "start": "ng serve",
-    "build": "ng build",
-    "watch": "ng build --watch --configuration development",
-    "test": "ng test",
+    "start": "nx serve",
+    "build": "nx build",
+    "watch": "nx build --watch --configuration development",
+    "test": "nx test",
     "serve:ssr:DeckMaker": "node dist/deck-maker/server/server.mjs"
   },
   "private": true,
@@ -28,8 +28,13 @@
   },
   "devDependencies": {
     "@angular-devkit/build-angular": "^19.1.7",
+    "@angular-devkit/core": "^19.1.7",
+    "@angular-devkit/schematics": "^19.1.7",
     "@angular/cli": "^19.1.7",
     "@angular/compiler-cli": "^19.1.0",
+    "@nx/angular": "22.5.1",
+    "@nx/workspace": "22.5.1",
+    "@schematics/angular": "^19.1.7",
     "@types/express": "^4.17.17",
     "@types/jasmine": "~5.1.0",
     "@types/node": "^18.18.0",
@@ -39,6 +44,7 @@
     "karma-coverage": "~2.2.0",
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
+    "nx": "22.5.1",
     "typescript": "~5.7.2"
   }
 }
