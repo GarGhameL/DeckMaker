@@ -1,0 +1,77 @@
+<div class="card-detail-container">
+    @if (card()) {
+    <div class="card-content">
+        <div class="card-image-section" (click)="toggleFace($event)">
+            @if (imageUrl()) {
+            <div class="detail-image-content" [class.is-flipped]="currentFaceIndex() === 1">
+                <!-- Front Face -->
+                <div class="detail-image-front">
+                    <img [src]="(isMultiFaced() ? card().card_faces![0].image_uris?.normal : card().image_uris?.normal)!"
+                        [alt]="card().name" class="detail-image">
+                    @if (isMultiFaced()) {
+                    <div class="detail-flip-indicator" title="Esta carta tiene reverso. Haz clic para girar.">
+                        🔄
+                    </div>
+                    }
+                </div>
+
+                <!-- Back Face (only if multi-faced) -->
+                @if (isMultiFaced()) {
+                <div class="detail-image-back">
+                    <img [src]="card().card_faces![1].image_uris?.normal!" [alt]="card().card_faces![1].name"
+                        class="detail-image">
+                </div>
+                }
+            </div>
+            } @else {
+            <div class="no-image">Sin imagen disponible</div>
+            }
+        </div>
+
+        <div class="card-info-section">
+            <div class="detail-header">
+                <h2 class="detail-name">
+                    @if (cardName().includes(' // ')) {
+                    {{ cardName().split(' // ')[0] }} <span class="detail-name-icon">🔄</span> {{ cardName().split(' //
+                    ')[1] }}
+                    } @else {
+                    {{ cardName() }}
+                    }
+                </h2>
+                <app-mana-symbol [manaCost]="manaCost()"></app-mana-symbol>
+            </div>
+
+            <p class="detail-type">{{ typeLine() }}</p>
+
+            <div class="detail-divider"></div>
+
+            <div class="detail-oracle">
+                @for (line of oracleLines(); track $index) {
+                <p>
+                    <app-oracle-text [text]="line"></app-oracle-text>
+                </p>
+                }
+            </div>
+
+            @if (activeFace()?.flavor_text || (!isMultiFaced() && card().flavor_text)) {
+            <p class="detail-flavor"><em>{{ activeFace()?.flavor_text || card().flavor_text }}</em></p>
+            }
+
+            <div class="detail-footer">
+                @if ((activeFace()?.power && activeFace()?.toughness) || (card().power && card().toughness &&
+                !isMultiFaced())) {
+                <span class="detail-pt">
+                    {{ activeFace()?.power || card().power }} / {{ activeFace()?.toughness || card().toughness }}
+                </span>
+                }
+                <span class="detail-rarity rarity-{{card().rarity}}">{{ card().rarity | titlecase }}</span>
+                <span class="detail-set">{{ card().set_name }}</span>
+            </div>
+        </div>
+    </div>
+    } @else {
+    <div class="empty-detail">
+        <p>Selecciona una carta para ver detalles</p>
+    </div>
+    }
+</div>

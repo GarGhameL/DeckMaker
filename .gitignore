@@ -1,0 +1,49 @@
+# Variables de entorno secretas
+.env
+.env.local
+.env.*.local
+
+# Dependencias
+node_modules/
+
+# Build
+dist/
+build/
+/DeckMaker/tmp
+/DeckMaker/out-tsc
+/DeckMaker/bazel-out
+
+# Logs
+*.log
+npm-debug.log*
+yarn-error.log
+
+# IDEs and editors
+.idea/
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# Visual Studio Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.history/*
+
+# Miscellaneous
+/DeckMaker/.angular/cache
+.sass-cache/
+/DeckMaker/connect.lock
+/DeckMaker/coverage
+/DeckMaker/libpeerconnection.log
+/DeckMaker/testem.log
+/DeckMaker/typings
+
+# Sistema operativo
+.DS_Store
+Thumbs.db

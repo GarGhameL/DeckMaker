@@ -1,0 +1,150 @@
+.mana-container {
+    display: inline-flex;
+    gap: 2px;
+    align-items: center;
+    vertical-align: middle;
+}
+
+.mana-symbol {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: bold;
+    font-family: 'Inter', sans-serif;
+    color: #000;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+    text-shadow: 0 0 1px rgba(255, 255, 255, 0.5);
+    line-height: 1;
+}
+
+.mana-white {
+    background: radial-gradient(circle at 30% 30%, #fffbd5, #f8f1ad);
+    border: 1px solid #dcdcdc;
+    color: #444;
+}
+
+.mana-blue {
+    background: radial-gradient(circle at 30% 30%, #c1d7e9, #67c1ef);
+    border: 1px solid #105a83;
+    color: #000;
+}
+
+.mana-black {
+    background: radial-gradient(circle at 30% 30%, #a69f9d, #23110f);
+    border: 1px solid #000;
+    color: #fff;
+}
+
+.mana-red {
+    background: radial-gradient(circle at 30% 30%, #f9aa8f, #e44122);
+    border: 1px solid #a01010;
+    color: #000;
+}
+
+.mana-green {
+    background: radial-gradient(circle at 30% 30%, #9bd3ae, #00733d);
+    border: 1px solid #004430;
+    color: #fff;
+}
+
+.mana-generic {
+    background: radial-gradient(circle at 30% 30%, #ccc, #777);
+    border: 1px solid #555;
+    color: #fff;
+}
+
+.mana-other {
+    background: #777;
+    border: 1px solid #333;
+    color: #fff;
+}
+
+.mana-tap {
+    background: #ddd;
+    border: 1px solid #777;
+    color: #000;
+    font-size: 14px;
+    font-weight: 900;
+}
+
+/* Hybrid Mana */
+.mana-hybrid {
+    position: relative;
+    color: #fff;
+    font-size: 8px;
+    /* Smaller font for hybrid */
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.8);
+}
+
+.mana-rg {
+    background: linear-gradient(45deg, #e44122 50%, #00733d 50%);
+}
+
+.mana-rw {
+    background: linear-gradient(45deg, #e44122 50%, #f8f1ad 50%);
+    color: #444;
+}
+
+.mana-ru {
+    background: linear-gradient(45deg, #e44122 50%, #67c1ef 50%);
+}
+
+.mana-rb {
+    background: linear-gradient(45deg, #e44122 50%, #23110f 50%);
+}
+
+.mana-wb {
+    background: linear-gradient(45deg, #f8f1ad 50%, #23110f 50%);
+}
+
+.mana-wu {
+    background: linear-gradient(45deg, #f8f1ad 50%, #67c1ef 50%);
+    color: #444;
+}
+
+.mana-wg {
+    background: linear-gradient(45deg, #f8f1ad 50%, #00733d 50%);
+    color: #444;
+}
+
+.mana-ub {
+    background: linear-gradient(45deg, #67c1ef 50%, #23110f 50%);
+}
+
+.mana-ur {
+    background: linear-gradient(45deg, #67c1ef 50%, #e44122 50%);
+}
+
+.mana-bg {
+    background: linear-gradient(45deg, #23110f 50%, #00733d 50%);
+}
+
+.mana-gu {
+    background: linear-gradient(45deg, #00733d 50%, #67c1ef 50%);
+}
+
+/* Generic Hybrid Codes (e.g. 2/W) */
+[class*="mana-2w"] {
+    background: linear-gradient(45deg, #777 50%, #f8f1ad 50%);
+    color: #444;
+}
+
+[class*="mana-2u"] {
+    background: linear-gradient(45deg, #777 50%, #67c1ef 50%);
+}
+
+[class*="mana-2b"] {
+    background: linear-gradient(45deg, #777 50%, #23110f 50%);
+}
+
+[class*="mana-2r"] {
+    background: linear-gradient(45deg, #777 50%, #e44122 50%);
+}
+
+[class*="mana-2g"] {
+    background: linear-gradient(45deg, #777 50%, #00733d 50%);
+}

@@ -1,0 +1,75 @@
+<section class="search-container">
+    <div class="search-form">
+        <h3 class="search-title">Buscador de Cartas</h3>
+
+        <div class="form-grid">
+            <!-- Name -->
+            <div class="form-group full-width">
+                <label for="search-name">Nombre</label>
+                <input id="search-name" type="text" [(ngModel)]="searchName" placeholder="Ej: Black Lotus"
+                    (keyup.enter)="onSearch()">
+            </div>
+
+            <!-- Colors -->
+            <div class="form-group full-width">
+                <label>Colores</label>
+                <div class="color-options">
+                    @for (c of colors; track c.code) {
+                    <button type="button" class="color-btn" [class]="'color-btn-' + c.code"
+                        [class.active]="searchColor()[c.code]" (click)="toggleColor(c.code)" [title]="c.name">
+                        {{ c.code }}
+                    </button>
+                    }
+                </div>
+            </div>
+
+            <!-- CMC -->
+            <div class="form-group">
+                <label for="search-cmc">Costo Maná (CMC)</label>
+                <input id="search-cmc" type="number" [(ngModel)]="searchCmc" placeholder="0" min="0">
+            </div>
+
+            <!-- Rarity -->
+            <div class="form-group">
+                <label for="search-rarity">Rareza</label>
+                <select id="search-rarity" [(ngModel)]="searchRarity">
+                    <option value="">Cualquiera</option>
+                    @for (r of rarities; track r) {
+                    <option [value]="r">{{ r | titlecase }}</option>
+                    }
+                </select>
+            </div>
+
+            <!-- Type -->
+            <div class="form-group full-width">
+                <label for="search-type">Tipo de Carta</label>
+                <input id="search-type" type="text" [(ngModel)]="searchType"
+                    placeholder="Ej: Creature, Instant, Artifact..." (keyup.enter)="onSearch()">
+            </div>
+        </div>
+
+        <button class="btn-search" (click)="onSearch()" [disabled]="searching()">
+            @if (searching()) {
+            <span>Buscando...</span>
+            } @else {
+            <span>Buscar Cartas</span>
+            }
+        </button>
+    </div>
+
+    <!-- Results -->
+    @if (results().length > 0) {
+    <div class="search-results">
+        <app-card-list [cards]="results()" [title]="'Resultados de Búsqueda'" [totalCards]="totalCards()"
+            [currentPage]="currentPage()" [hasMore]="hasMore()" (pageChange)="onSearch($event)">
+        </app-card-list>
+    </div>
+    }
+
+    @if (error()) {
+    <div class="search-error">
+        <p>{{ error() }}</p>
+    </div>
+    }
+
+</section>

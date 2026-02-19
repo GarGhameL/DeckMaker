@@ -1,0 +1,71 @@
+<div class="card-list-view">
+    <div class="list-section">
+        <div class="list-header">
+            <h2 class="list-title">{{ title }}</h2>
+            @if (totalCards > 0) {
+            <p class="list-subtitle">Encontradas: {{ totalCards }} cartas</p>
+            }
+        </div>
+
+        <div class="list-scroll-container">
+            <div class="list-wrapper">
+                @for (card of cards; track card.id) {
+                <div class="card-item"
+                    [ngClass]="[getCardColorClass(card), selectedCard()?.id === card.id ? 'is-selected' : '']"
+                    (click)="selectCard(card)">
+                    <div class="card-info">
+                        <span class="card-name">
+                            @if (card.name.includes(' // ')) {
+                            {{ card.name.split(' // ')[0] }} <span class="name-split-icon">🔄</span> {{
+                            card.name.split(' // ')[1] }}
+                            } @else {
+                            {{ card.name }}
+                            }
+                        </span>
+                        <app-mana-symbol [manaCost]="getManaCost(card)"></app-mana-symbol>
+                    </div>
+                    @if (getCardImage(card)) {
+                    <div class="card-thumbnail">
+                        <img [src]="getCardImage(card)" [alt]="card.name">
+                    </div>
+                    }
+                </div>
+                } @empty {
+                <p class="empty-message">No hay cartas para mostrar.</p>
+                }
+            </div>
+        </div>
+
+        @if (totalCards > CARDS_PER_PAGE) {
+        <div class="pagination-container">
+            <div class="pagination-wrapper">
+                <button class="pag-nav-btn" [disabled]="currentPage === 1" (click)="onPageChange(currentPage - 1)"
+                    aria-label="Anterior">
+                    <span class="nav-icon">❮</span>
+                </button>
+
+                <div class="pag-numbers">
+                    @for (p of pageNumbers; track $index) {
+                    @if (p === '...') {
+                    <span class="pag-ellipsis">...</span>
+                    } @else {
+                    <button class="pag-num-btn" [class.is-active]="p === currentPage" (click)="onPageChange(p)">
+                        {{ p }}
+                    </button>
+                    }
+                    }
+                </div>
+
+                <button class="pag-nav-btn" [disabled]="!hasMore" (click)="onPageChange(currentPage + 1)"
+                    aria-label="Siguiente">
+                    <span class="nav-icon">❯</span>
+                </button>
+            </div>
+        </div>
+        }
+    </div>
+
+    <div class="detail-section">
+        <app-card-detail [card]="selectedCard()!"></app-card-detail>
+    </div>
+</div>

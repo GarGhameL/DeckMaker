@@ -1,0 +1,26 @@
+<main class="home-container">
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title">Domina el Multiverso</h1>
+            <p class="hero-subtitle">Tu herramienta definitiva para explorar y construir mazos legendarios de Magic: The
+                Gathering.</p>
+            <div class="hero-actions">
+                <a routerLink="/buscador" class="btn-primary">Explorar Cartas</a>
+                <a href="#featured-card" class="btn-secondary">Descubrir Aleatoria</a>
+            </div>
+        </div>
+        <div class="hero-background">
+            <div class="glow-sphere"></div>
+        </div>
+    </section>
+
+    <section id="featured-card" class="featured-section">
+        <div class="section-header">
+            <h2 class="section-title">Carta del Momento</h2>
+            <p class="section-description">Una selección al azar para inspirar tu próximo mazo.</p>
+        </div>
+        <div class="card-display-wrapper">
+            <app-random-card />
+        </div>
+    </section>
+</main>

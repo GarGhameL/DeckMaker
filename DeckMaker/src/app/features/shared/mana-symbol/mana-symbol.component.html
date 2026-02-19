@@ -1,0 +1,7 @@
+<div class="mana-container">
+    @for (symbol of symbols(); track $index) {
+    <span class="mana-symbol" [ngClass]="symbol.class">
+        {{ symbol.displayValue }}
+    </span>
+    }
+</div>

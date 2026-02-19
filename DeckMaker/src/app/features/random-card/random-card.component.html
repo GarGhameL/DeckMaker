@@ -1,0 +1,116 @@
+<section class="card-viewer">
+
+  <!-- Loading state -->
+  @if (loading()) {
+  <div class="card-skeleton">
+    <div class="skeleton-info">
+      <div class="skeleton-line skeleton-title"></div>
+      <div class="skeleton-line skeleton-mana"></div>
+      <div class="skeleton-line skeleton-text"></div>
+      <div class="skeleton-line skeleton-text short"></div>
+    </div>
+    <div class="skeleton-image"></div>
+  </div>
+  }
+
+  <!-- Error state -->
+  @if (error()) {
+  <div class="card-error">
+    <span class="error-icon">⚠</span>
+    <p>{{ error() }}</p>
+    <button class="btn-retry" (click)="loadRandom()">Reintentar</button>
+  </div>
+  }
+
+  <!-- Card content -->
+  @if (card(); as c) {
+  <article class="card-layout" [attr.aria-label]="c.name">
+
+    <!-- Left: card details -->
+    <div class="card-details">
+
+      <header class="card-header">
+        <h2 class="card-name">
+          @if (cardName().includes(' // ')) {
+          {{ cardName().split(' // ')[0] }} <span class="name-inline-icon">🔄</span> {{ cardName().split(' // ')[1] }}
+          } @else {
+          {{ cardName() }}
+          }
+        </h2>
+        <div class="card-mana" [attr.aria-label]="'Costo de maná: ' + manaCost()">
+          @for (sym of parseMana(manaCost()); track sym + $index) {
+          <app-mana-symbol [manaCost]="sym"></app-mana-symbol>
+          }
+        </div>
+      </header>
+
+      <p class="card-type">{{ typeLine() }}</p>
+
+      <div class="card-divider"></div>
+
+      <div class="card-oracle">
+        @for (line of oracleText().split('\n'); track $index) {
+        <p>
+          <app-oracle-text [text]="line"></app-oracle-text>
+        </p>
+        }
+      </div>
+
+      @if (activeFace()?.flavor_text || (!isMultiFaced() && c.flavor_text)) {
+      <p class="card-flavor">{{ activeFace()?.flavor_text || c.flavor_text }}</p>
+      }
+
+      <footer class="card-footer">
+        @if ((activeFace()?.power && activeFace()?.toughness) || (c.power && c.toughness && !isMultiFaced())) {
+        <span class="card-pt">
+          {{ activeFace()?.power || c.power }} / {{ activeFace()?.toughness || c.toughness }}
+        </span>
+        }
+        <span class="card-rarity rarity-{{ c.rarity }}">{{ c.rarity }}</span>
+        <span class="card-set">{{ c.set_name }}</span>
+      </footer>
+
+    </div>
+
+    <!-- Right: card image -->
+    <div class="card-image-wrap" (click)="toggleFace($event)">
+      @if (imageUrl()) {
+      <div class="card-image-content" [class.is-flipped]="currentFaceIndex() === 1">
+        <!-- Front Face -->
+        <div class="card-image-front">
+          <img class="card-image" [src]="(isMultiFaced() ? c.card_faces![0].image_uris?.normal : c.image_uris?.normal)!"
+            [alt]="c.name" loading="lazy" />
+          @if (isMultiFaced()) {
+          <div class="flip-indicator" title="Esta carta tiene reverso. Haz clic para girar.">
+            🔄
+          </div>
+          }
+        </div>
+
+        <!-- Back Face (only if multi-faced) -->
+        @if (isMultiFaced()) {
+        <div class="card-image-back">
+          <img class="card-image" [src]="c.card_faces![1].image_uris?.normal!" [alt]="c.card_faces![1].name"
+            loading="lazy" />
+        </div>
+        }
+      </div>
+      } @else {
+      <div class="card-image-placeholder">
+        <span>Sin imagen</span>
+      </div>
+      }
+    </div>
+
+    <!-- Action button integrated (Full width centered) -->
+    <div class="card-actions-integrated">
+      <button class="btn-random" id="btn-random-card" (click)="loadRandom()" [disabled]="loading()">
+        <span class="btn-icon">⚄</span>
+        Carta aleatoria
+      </button>
+    </div>
+
+  </article>
+  }
+
+</section>

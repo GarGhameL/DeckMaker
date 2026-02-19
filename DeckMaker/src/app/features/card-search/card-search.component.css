@@ -1,0 +1,226 @@
+.search-container {
+    margin-top: 2rem;
+    padding: 1rem;
+    width: 100%;
+    max-width: 1000px;
+}
+
+.search-form {
+    background: #252525;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.search-title {
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+    color: #fff;
+    border-bottom: 2px solid #333;
+    padding-bottom: 0.5rem;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+label {
+    font-size: 0.9rem;
+    color: #aaa;
+    font-weight: 500;
+}
+
+input,
+select {
+    background: #1a1a1a;
+    border: 1px solid #333;
+    color: #fff;
+    padding: 0.75rem;
+    border-radius: 6px;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+input:focus,
+select:focus {
+    border-color: #555;
+}
+
+.color-options {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.color-btn {
+    flex: 1;
+    padding: 0.6rem 0.2rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.4);
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 800;
+    font-size: 1.1rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.color-btn:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Base Subtle Colors */
+.color-btn-W {
+    border-bottom: 3px solid rgba(240, 242, 240, 0.2);
+}
+
+.color-btn-B {
+    border-bottom: 3px solid rgba(52, 152, 219, 0.2);
+}
+
+.color-btn-N {
+    border-bottom: 3px solid rgba(65, 67, 69, 0.2);
+}
+
+.color-btn-R {
+    border-bottom: 3px solid rgba(239, 71, 58, 0.2);
+}
+
+.color-btn-G {
+    border-bottom: 3px solid rgba(56, 239, 125, 0.2);
+}
+
+.color-btn-C {
+    border-bottom: 3px solid rgba(149, 165, 166, 0.2);
+}
+
+/* Active & Glowing States */
+.color-btn.active {
+    color: #fff;
+    transform: translateY(-2px);
+    border-bottom-width: 1px;
+}
+
+.color-btn-W.active {
+    background: linear-gradient(135deg, #f0f2f0 0%, #e0e0e0 100%);
+    color: #333;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+    border-color: #fff;
+}
+
+.color-btn-B.active {
+    background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+    box-shadow: 0 0 15px rgba(52, 152, 219, 0.5);
+    border-color: #3498db;
+}
+
+.color-btn-N.active {
+    background: linear-gradient(135deg, #232526 0%, #414345 100%);
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.8), 0 0 5px rgba(255, 255, 255, 0.2);
+    border-color: #555;
+}
+
+.color-btn-R.active {
+    background: linear-gradient(135deg, #cb2d3e 0%, #ef473a 100%);
+    box-shadow: 0 0 15px rgba(239, 71, 58, 0.5);
+    border-color: #ef473a;
+}
+
+.color-btn-G.active {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    box-shadow: 0 0 15px rgba(56, 239, 125, 0.5);
+    border-color: #38ef7d;
+}
+
+.color-btn-C.active {
+    background: linear-gradient(135deg, #7f8c8d 0%, #95a5a6 100%);
+    box-shadow: 0 0 15px rgba(149, 165, 166, 0.4);
+    border-color: #95a5a6;
+}
+
+.btn-search {
+    width: 100%;
+    padding: 1rem;
+    background: #3f51b5;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-search:hover:not(:disabled) {
+    background: #5c6bc0;
+}
+
+.btn-search:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Results */
+.search-results {
+    margin-top: 2rem;
+}
+
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 1rem;
+}
+
+.result-item {
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.result-item:hover {
+    transform: translateY(-5px);
+}
+
+.result-img {
+    width: 100%;
+    height: auto;
+    border-radius: 4.75% / 3.5%;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.result-placeholder {
+    aspect-ratio: 2.5/3.5;
+    background: #333;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    text-align: center;
+    font-size: 0.8rem;
+    color: #aaa;
+}
+
+.search-error {
+    margin-top: 2rem;
+    color: #ff5252;
+    text-align: center;
+    padding: 1rem;
+    background: rgba(255, 82, 82, 0.1);
+    border-radius: 8px;
+}
