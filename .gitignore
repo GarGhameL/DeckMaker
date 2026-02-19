@@ -17,6 +17,7 @@ build/
 *.log
 npm-debug.log*
 yarn-error.log
+audit_report.txt
 
 # IDEs and editors
 .idea/

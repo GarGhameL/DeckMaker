@@ -4,13 +4,20 @@ This project was generated using [Angular CLI](https://github.com/angular/angula
 
 ## Development server
 
-To start a local development server, run:
+Este proyecto utiliza **Nx**. Para ejecutar el servidor de desarrollo, utiliza:
 
 ```bash
-ng serve
+npm start
+```
+o
+```bash
+npx nx serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Una vez que el servidor esté funcionando, abre tu navegador en `http://localhost:4200/`. La aplicación se recargará automáticamente si cambias alguno de los archivos fuente.
+
+> [!NOTE]
+> El comando estándar `ng serve` no funcionará directamente porque este es un espacio de trabajo de Nx que utiliza `project.json` en lugar de `angular.json`.
 
 ## Code scaffolding
 
@@ -54,6 +61,15 @@ ng e2e
 
 Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
 
-## Additional Resources
+## Security
+
+This project implements several security best practices to protect the application and its users:
+
+- **SSR Hardening**: The Express server uses `helmet` to set secure HTTP headers, including a strict Content Security Policy (CSP) that allows assets from Scryfall while blocking potential XSS.
+- **Rate Limiting**: Protection against brute-force and Denial-of-Service (DoS) attacks using `express-rate-limit`.
+- **Parameter Pollution Protection**: Uses `hpp` to prevent HTTP Parameter Pollution attacks.
+- **Environment Management**: Secure loading of sensitive configuration from `.env` files using `dotenv`.
+- **Dependency Security**: Regular audits are performed to ensure all dependencies are up to date and free of known vulnerabilities.
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
