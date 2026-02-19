@@ -9,9 +9,9 @@ node_modules/
 # Build
 dist/
 build/
-/DeckMaker/tmp
-/DeckMaker/out-tsc
-/DeckMaker/bazel-out
+/tmp
+/out-tsc
+/bazel-out
 
 # Logs
 *.log
@@ -36,13 +36,13 @@ yarn-error.log
 .history/*
 
 # Miscellaneous
-/DeckMaker/.angular/cache
+/.angular/cache
 .sass-cache/
-/DeckMaker/connect.lock
-/DeckMaker/coverage
-/DeckMaker/libpeerconnection.log
-/DeckMaker/testem.log
-/DeckMaker/typings
+/connect.lock
+/coverage
+/libpeerconnection.log
+/testem.log
+/typings
 
 # Sistema operativo
 .DS_Store
